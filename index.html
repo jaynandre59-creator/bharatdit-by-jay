@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff4500">
+  <title>Jay's Bharatdit — India's community</title>
+  <meta name="description" content="Jay's Bharatdit is a place to share, discuss and discover what matters across India.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Jay's Bharatdit home"><span class="brand-mark">J</span><span>Jay's <span class="brand-orange">Bharatdit</span></span></a>
+    <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search Jay's Bharatdit" aria-label="Search posts and communities"></label>
+    <div class="top-actions">
+      <button class="btn btn-light" id="loginBtn">Log in</button>
+      <button class="btn btn-primary" id="signupBtn">Sign up</button>
+      <button class="avatar hidden" id="userMenu" aria-label="Account menu">U</button>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="left-sidebar">
+      <nav class="side-nav">
+        <a class="side-link active" href="#" data-filter="home"><span>⌂</span> Home</a>
+        <a class="side-link" href="#" data-filter="popular"><span>↗</span> Popular</a>
+        <a class="side-link" href="#" data-filter="latest"><span>◷</span> Latest</a>
+      </nav>
+      <div class="side-heading">YOUR COMMUNITIES</div>
+      <div id="communityLinks" class="community-links">
+        <a class="side-link" href="#" data-community="India">🇮🇳 r/India</a>
+        <a class="side-link" href="#" data-community="Cricket">🏏 r/Cricket</a>
+        <a class="side-link" href="#" data-community="IndianMemes">😂 r/IndianMemes</a>
+        <a class="side-link" href="#" data-community="Technology">💻 r/Technology</a>
+        <a class="side-link" href="#" data-community="Students">📚 r/Students</a>
+      </div>
+      <div class="sidebar-note"><strong>Made for India.</strong><p>Ideas, stories and conversations from every corner of the country.</p></div>
+    </aside>
+
+    <main class="main-content">
+      <section class="welcome-banner">
+        <div>
+          <div class="eyebrow">🇮🇳 THE INDIAN COMMUNITY</div>
+          <h1>What's happening, India?</h1>
+          <p>Discover conversations. Share your perspective. Find your people.</p>
+        </div>
+        <div class="banner-art" aria-hidden="true">🇮🇳</div>
+      </section>
+
+      <section class="feed-toolbar">
+        <div><h2 id="feedTitle">Home feed</h2><p id="feedSubtitle">Conversations from across Bharat</p></div>
+        <button class="btn btn-primary" id="createPostBtn">＋ Create post</button>
+      </section>
+
+      <div id="notice" class="notice hidden" role="status"></div>
+      <div id="posts" class="posts">
+        <div class="loading-card">Loading Jay's Bharatdit…</div>
+      </div>
+    </main>
+
+    <aside class="right-sidebar">
+      <section class="right-card about-card">
+        <div class="about-cover">🇮🇳</div>
+        <h3>Welcome to Jay's Bharatdit</h3>
+        <p>A place for India's voices. Join communities, share posts and take part in conversations.</p>
+        <div class="stats"><div><strong id="postCount">—</strong><span>Posts</span></div><div><strong>भारत</strong><span>One community</span></div></div>
+        <button class="btn btn-primary full" id="rightCreateBtn">Create a post</button>
+      </section>
+      <section class="right-card">
+        <h3>Popular communities</h3>
+        <div class="community-row"><span>🇮🇳</span><div><strong>r/India</strong><small>Life, news & culture</small></div></div>
+        <div class="community-row"><span>🏏</span><div><strong>r/Cricket</strong><small>Everything cricket</small></div></div>
+        <div class="community-row"><span>😂</span><div><strong>r/IndianMemes</strong><small>Desi humour</small></div></div>
+        <div class="community-row"><span>📚</span><div><strong>r/Students</strong><small>Study & student life</small></div></div>
+      </section>
+      <section class="right-card rules-card"><h3>Jay's Bharatdit basics</h3><ol><li>Be respectful to others.</li><li>Keep communities useful.</li><li>Don't share private information.</li><li>Report harmful or abusive content.</li></ol></section>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" data-close="authModal" aria-label="Close">×</button>
+      <div class="modal-logo">भा</div><h2 id="authTitle">Welcome to Jay's Bharatdit</h2><p class="modal-subtitle">Join the conversation across India.</p>
+      <form id="authForm">
+        <label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"></label>
+        <label id="usernameLabel" class="hidden">Username<input id="authUsername" maxlength="24" placeholder="Choose a username"></label>
+        <button class="btn btn-primary full" id="authSubmit" type="submit">Log in</button>
+      </form>
+      <p class="switch-auth" id="authSwitch">New here? <button type="button" id="switchToSignup">Create an account</button></p>
+      <p class="fine-print">Use an email you can access. Never share your password with anyone.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="postModal">
+    <section class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+      <button class="modal-close" data-close="postModal" aria-label="Close">×</button>
+      <h2 id="postModalTitle">Create a post</h2><p class="modal-subtitle">Start a conversation with the community.</p>
+      <form id="postForm">
+        <label>Community<select id="postCommunity" required>
+          <option value="India">🇮🇳 India</option><option value="Cricket">🏏 Cricket</option><option value="IndianMemes">😂 IndianMemes</option><option value="Technology">💻 Technology</option><option value="Students">📚 Students</option>
+        </select></label>
+        <label>Title<input id="postTitle" maxlength="180" required placeholder="Give your post a clear title"></label>
+        <label>Post text<textarea id="postBody" maxlength="10000" rows="6" placeholder="What would you like to share?"></textarea></label>
+        <button class="btn btn-primary full" type="submit">Publish post</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="commentsModal">
+    <section class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+      <button class="modal-close" data-close="commentsModal" aria-label="Close">×</button>
+      <h2 id="commentsTitle">Comments</h2>
+      <div id="commentsList" class="comments-list"></div>
+      <form id="commentForm" class="comment-form">
+        <label for="commentBody">Add to the discussion</label>
+        <textarea id="commentBody" rows="3" maxlength="3000" required placeholder="Write a thoughtful comment…"></textarea>
+        <button class="btn btn-primary" type="submit">Comment</button>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <footer class="site-footer">Jay's Bharatdit · Made for India 🇮🇳 <span>Created by Jay · Community guidelines · Privacy · About</span></footer>
+</body>
+</html>
