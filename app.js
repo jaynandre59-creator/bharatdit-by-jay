@@ -1,5 +1,5 @@
 // Jay's Bharatdit frontend. Add your Supabase project URL and anon key below.
-const SUPABASE_URL = "https://hwiejseaphdftatfkzwp.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://hwiejseaphdftatfkzwp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Qztt3VDg2BFCvWLTaKJF4A_twneX85k";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
